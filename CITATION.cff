@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the version of the Lean proof you checked."
+title: "Finiteness of cyclic Weyl–Heisenberg SICs outside dimension three"
+type: software
+authors:
+  - family-names: "Martinez"
+    given-names: "Agustin"
+version: "1.0.0"
+date-released: 2026-12-17
+repository-code: "https://github.com/agmartinez44/cyclic-sic-finiteness"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Finiteness of cyclic Weyl–Heisenberg SICs outside dimension three"
+  authors:
+    - family-names: "Martinez"
+      given-names: "Agustin"
+  year: 2026
+  month: 12
+  version: "1.0.0"
+  license: CC-BY-4.0
+  notes: "Preprint with Lean 4 formalization"
+  url: "https://github.com/agmartinez44/cyclic-sic-finiteness"

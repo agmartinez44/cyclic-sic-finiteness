@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Why is dimension three different? · Cyclic Weyl–Heisenberg SICs</title>
+<style>
+:root{color-scheme:light;--ink:#172d39;--muted:#415663;--accent:#075e61;--rule:#c9d6d3}
+*{box-sizing:border-box} body{margin:0 auto;padding:clamp(20px,5vw,56px);max-width:820px;background:#fcfbf7;color:var(--ink);font:1.13rem/1.58 Georgia,serif}
+header,footer,.tag,nav,h2,dt,.meta{font-family:system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.tag{color:var(--accent);text-transform:uppercase;font-size:.77rem;letter-spacing:.11em;font-weight:750}
+.meta,footer{font-size:.87rem;color:var(--muted)}
+h1{font-size:clamp(2.2rem,6.1vw,3.8rem);line-height:1.04;letter-spacing:-.03em;font-weight:500;margin:.63em 0 .43em}
+h2{font-size:1.19rem;line-height:1.32;margin:1.8em 0 .42em;border-top:1px solid var(--rule);padding-top:1.05em}
+p{margin:.65em 0}.lead{font-size:1.25em;line-height:1.42}a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+nav{display:flex;gap:.7em 1.4em;flex-wrap:wrap;align-items:center;margin:1.6em 0 2em;font-size:.92rem;font-weight:650}
+nav a:first-child{padding:.68em 1.1em;background:var(--accent);color:white;border-radius:4px;text-decoration:none}
+a:focus-visible{outline:3px solid #bc5b24;outline-offset:3px}
+dl{background:#e8f1ee;padding:1.1em 1.3em;border-left:3px solid var(--accent)}
+dt{font-weight:700;font-size:.95rem}dd{margin:0 0 .85em}dd:last-child{margin:0}
+.math{white-space:nowrap}code{font-size:.9em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:1em 0 0;margin-top:2.4em}
+@media print{body{font-size:11pt;padding:0;background:white}nav a:first-child{background:white;color:var(--accent);padding:0}h2,dt{break-after:avoid}dl{break-inside:avoid}a{color:inherit}}
+.dial{margin:1.2em 0;min-width:0;padding:1.1em;background:#edf5f2;border:1px solid #a6c5c0;border-radius:12px;font-family:system-ui,sans-serif;text-align:center}
+.dial legend{font-size:.92em;font-weight:650;color:var(--accent);padding:0 .6em}
+.dial input{position:absolute;width:1px;height:1px;opacity:0}
+.dial label{display:inline-block;font-size:.95em;min-width:3em;cursor:pointer;padding:.34em .5em;background:white;border:1px solid var(--accent);border-radius:8px;margin:.13em 0}
+.dial input:focus-visible+label{outline:3px solid #db8526;outline-offset:3px}
+.dial input:checked+label{color:#fff;background:var(--accent);font-weight:bold}
+.value{font:1.6em Georgia,serif;margin:.8em 0}
+.value span{display:none}
+#a0:checked~.value .v0,#a1:checked~.value .v1,#a2:checked~.value .v2,#a3:checked~.value .v3{display:inline}
+.result{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em 1.1em;border-top:1px solid #a6c5c0;padding-top:.7em;font-size:.93em}
+.result strong{color:var(--accent);font-weight:750}
+@media print{.dial{break-inside:avoid}.dial label{color:black!important}}
+</style>
+</head>
+<body>
+<header><span class="tag">Quantum information</span><span class="meta">AI-developed &nbsp; / &nbsp; December 2026</span></header>
+<main>
+<h1>Why is dimension three different?</h1>
+<p class="lead">In dimension three, you can turn a dial and get infinitely many arrangements of nine quantum states. This paper asks whether that freedom ever returns when you use the same construction in another dimension.</p>
+<nav aria-label="Paper and proof"><a href="boundedness.pdf">Read the paper · 12 pages</a><a href="REVIEW.md">Check the theorem</a><a href="REPLAY.md">Run Lean</a></nav>
+<h2>What makes an arrangement a SIC?</h2>
+<p>A quantum state here is a direction in a complex vector space. Multiplying its unit vector by an overall phase leaves the direction unchanged. Mathematicians call that direction a <strong>line</strong>.</p>
+<p>In dimension <em>d</em>, take <em>d</em>² lines. Pick any two different ones and measure their overlap. A <strong>SIC</strong> requires the same squared overlap every time, exactly <span class="math">1/(<em>d</em> + 1)</span>. The initials stand for “symmetric informationally complete”. Used as a measurement, these lines give enough probabilities to reconstruct a quantum state.</p>
+<p>This paper fixes two operations. The <strong>shift</strong> cycles the coordinates. The <strong>clock</strong> turns their phases by equally spaced angles. Apply all combinations of these moves to a single starting line, called a <em>fiducial</em>. The question concerns arrangements made this way, with the operations held fixed.</p>
+<h2>Try the exceptional case</h2>
+<p>Start from <span class="math">(0, 1, −e<sup>it</sup>)/√2</span>. The dial <em>t</em> changes the relative phase of just the last coordinate. The squared overlaps stay at ¼. Section 6 gives the calculation.</p>
+<fieldset class="dial">
+<legend>Choose a phase <em>t</em></legend>
+<input id="a0" name="angle" type="radio" checked><label for="a0">0</label>
+<input id="a1" name="angle" type="radio"><label for="a1">π/2</label>
+<input id="a2" name="angle" type="radio"><label for="a2">π</label>
+<input id="a3" name="angle" type="radio"><label for="a3">3π/2</label>
+<div class="value" aria-live="polite">
+<span class="v0">(0, 1, −1) / √2</span>
+<span class="v1">(0, 1, −i) / √2</span>
+<span class="v2">(0, 1, 1) / √2</span>
+<span class="v3">(0, 1, i) / √2</span>
+</div>
+<div class="result"><div><strong>9</strong> lines</div><div><strong>36</strong> pairs</div><div><strong>¼</strong> squared overlap</div></div>
+</fieldset>
+<p>Why does the overlap stay fixed? The two nontrivial clock moves give an overlap of −½. A shift moves the zero, so the two vectors share just one nonzero coordinate. That leaves a single term of absolute value ½. Squaring gives ¼ either way. Any pair reduces to one of these comparisons by undoing the first move.</p>
+<p>The four choices above are samples. You can take any angle between 0 and a full turn. Distinct angles in one turn give distinct starting lines. Each arrangement contains only nine lines, so these infinitely many starting lines must belong to infinitely many arrangements. Several choices can still lead to the same arrangement.</p>
+<h2>Three questions with different answers</h2>
+<dl>
+<dt>Does one exist?</dt><dd>A finite set can be empty. This argument supplies no general existence theorem.</dd>
+<dt>Could there be infinitely many?</dt><dd>Theorem 1.1 says yes only in dimension three. It concerns actual sets of lines before identifying any by further symmetries. This is the finiteness question in Conjecture 2.6.</dd>
+<dt>How many are genuinely different?</dt><dd>Conjecture 5.5 asks for an exact arithmetic count after identifying equivalent arrangements. That general question remains open here.</dd>
+</dl>
+<h2>How does the argument work?</h2>
+<p>Imagine one starting line surrounded by ever closer solutions. A first-order test looks at the initial direction of motion. Sometimes it misses a constraint that only shows up when you look at curvature. So the paper asks whether a small bend could keep every overlap correct through the second order.</p>
+<p>The key calculation turns the obstruction into a sum of squares. If the bend worked with nonzero initial velocity, every square would have to vanish. That would give a whole circle of exact solutions. Using two copies of the vector space, the paper then constructs a projection whose rank, the number of independent directions it keeps, would have to be <span class="math"><em>d</em>(<em>d</em> + 1)/4</span>.</p>
+<p>For even dimensions the shift and clock rule out that rank. For odd dimensions, an integer parity argument bounds it by <em>d</em>, too small for <em>d</em> &gt; 3. Section 6 shows why this isolates every solution. The possible lines form a compact space and the equations are closed, so infinitely many solutions could not all be isolated. Dimension one has a single line.</p>
+<h2>What would be most helpful to check?</h2>
+<p>Open the <a href="BoundedFlat.lean">Lean source</a> at line 3547. Does its definition of a geometric SIC match the intended problem? Then check how the argument in Section 5 handles odd composite dimensions. The <a href="REVIEW.md">review map</a> flags the steps where the written and formal proofs differ.</p>
+<p>Lean checked formal statements, including the main theorem, in a test with fresh dependency checkouts and the official prebuilt cache. It cannot certify English prose, historical priority or that the definitions express exactly what a reader intended.</p>
+<h2>Who did what?</h2>
+<p>Agustin Martinez chose the question, directed the work and asked for checks. AI agents, including <strong>Astra 6.3</strong>, developed the argument, wrote the paper and Lean proof, and ran the internal checks. We invite readers to compare the formal definitions with the mathematical question.</p>
+<p><a href="https://arxiv.org/abs/2407.08048v4">Kopp and Lagarias</a> state the questions. <a href="https://gist.github.com/Magicalliuning/e61f72af2e1474e2e7bf389f8df9084b/3f9d6b7c40ad8dc68e2b015877617bd3a13b23f5">Liuning Peng’s working manuscript</a> has significant overlap, including every even cyclic order. See the <a href="REVIEW.md">scope comparison</a> for the distinction and uncertainties. No claim of priority or independent discovery is made.</p>
+</main>
+<footer>Finiteness of cyclic Weyl–Heisenberg SICs outside dimension three<br>
+<a href="boundedness.tex">TeX source</a> · <a href="evidence/declarations.log">Replay log</a> · <a href="SHA256SUMS">Checksums</a> · <a href="README.md">File guide</a><br>Agustin Martinez · <a href="LICENSE-CC-BY-4.0.txt">CC BY 4.0</a> · <a href="LICENSE">Licenses</a></footer>
+</body>
+</html>

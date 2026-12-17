@@ -1,0 +1,15 @@
+Finiteness of cyclic Weyl-Heisenberg SICs outside dimension three
+Agustin Martinez
+
+The paper (PDF and TeX), Markdown documentation, HTML explainer and citation
+metadata are available under the Creative Commons Attribution 4.0
+International license (CC BY 4.0). See LICENSE-CC-BY-4.0.txt or
+https://creativecommons.org/licenses/by/4.0/.
+
+The original Lean and Python sources, build and repository configuration
+and verification data are available under the Apache License, Version 2.0.
+See LICENSE-Apache-2.0.txt or https://www.apache.org/licenses/LICENSE-2.0.
+
+Each license applies to the indicated material to the extent that rights
+are held in it. Third-party works and dependencies retain their own terms.
+These licenses do not restrict use of mathematical facts or ideas.

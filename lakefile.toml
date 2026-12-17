@@ -1,0 +1,11 @@
+name = "cyclicSicReview"
+defaultTargets = ["BoundedFlat"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
+
+[[lean_lib]]
+name = "BoundedFlat"
+leanOptions = { warningAsError = true, synthInstance.maxHeartbeats = 160000 }
