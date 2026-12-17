@@ -1,5 +1,7 @@
 # Finiteness of cyclic Weyl–Heisenberg SICs outside dimension three
 
+[![Lean proof](https://github.com/agmartinez44/cyclic-sic-finiteness/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/agmartinez44/cyclic-sic-finiteness/actions/workflows/lean.yml)
+
 **Agustin Martinez** · December 2026 · Version 1.0.0
 
 **Dimension three has a dial.** Turn one phase and you get infinitely many arrangements of nine quantum states with the same pairwise overlaps. For the standard cyclic shift and clock in any other fixed positive dimension, only finitely many such arrangements are possible.

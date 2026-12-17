@@ -41,7 +41,7 @@ lake env lean -t0 -j1 -s65536 -DwarningAsError=true -DsynthInstance.maxHeartbeat
 
 ## What this checks
 
-The proof file imports 29 Mathlib modules directly. Earlier source comments name development notes and modules. Their contents are not required as additional inputs. The logs came from a local Windows run using Lean 4.24.0, pinned checkouts and official prebuilt dependencies. Both passes use the same kernel. The script does not authenticate the toolchain, untracked library files or prebuilt objects. Keep the environment clean. No separate kernel implementation, remote CI or cross-platform test is claimed.
+The proof file imports 29 Mathlib modules directly. Earlier source comments name development notes and modules. Their contents are not required as additional inputs. The logs came from a local Windows run using Lean 4.24.0, pinned checkouts and official prebuilt dependencies. Both passes use the same kernel. The script does not authenticate the toolchain, untracked library files or prebuilt objects. Keep the environment clean. The [GitHub workflow](https://github.com/agmartinez44/cyclic-sic-finiteness/actions/workflows/lean.yml) runs the full verifier on Ubuntu for pushes and pull requests to main. The badge reports the latest main run. The workflow itself is outside the 20-file release manifest. Both runs use the same Lean kernel implementation.
 
 The [statement map](REVIEW.md) explains where a human reader can challenge the definitions, the identification with the published conjecture, the exposition and the literature comparison.
 
